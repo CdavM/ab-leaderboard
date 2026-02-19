@@ -1,0 +1,30 @@
+# .github/workflows/runner.yml
+name: Evaluation Runner
+
+on:
+  workflow_call:
+    # Define inputs that purple agents can pass
+    inputs:
+      scenario:
+        description: 'Evaluation scenario to run'
+        required: true
+        type: string
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run evaluation
+        run: |
+          # Your evaluation logic here
+          echo "Running evaluation for scenario: ${{ inputs.scenario }}"
+
+      - name: Upload results
+        uses: actions/upload-artifact@v4
+        with:
+          name: submission
+          path: |
+            results.json
+            manifest.json
